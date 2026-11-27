@@ -43,9 +43,6 @@
   font-weight: 600;
 }
 .loading:empty { min-height: 0; border: 0; padding: 0; }
-.spinner { animation: rotate 850ms linear infinite; }
-@keyframes rotate { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
 
 .error {
   display: flex;

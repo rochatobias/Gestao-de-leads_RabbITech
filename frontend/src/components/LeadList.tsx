@@ -52,7 +52,7 @@ export function LeadList({ data, status, loading, requestedPage, error, onStatus
       <div className={styles.loading} role="status">
         {loading && (
           <>
-            <LoaderCircle className={styles.spinner} size={16} aria-hidden="true" />
+            <LoaderCircle className="loading-spinner" size={16} aria-hidden="true" />
             {data ? `Carregando página ${requestedPage}…` : 'Carregando leads…'}
           </>
         )}
@@ -96,7 +96,7 @@ export function LeadList({ data, status, loading, requestedPage, error, onStatus
             </tbody>
           </table>
         ) : loading ? (
-          <div className={styles.placeholder} aria-hidden="true">
+          <div aria-hidden="true">
             {Array.from({ length: 5 }, (_, index) => <div className={styles.placeholderRow} key={index}><span /><span /><span /></div>)}
           </div>
         ) : !error && (
@@ -109,7 +109,7 @@ export function LeadList({ data, status, loading, requestedPage, error, onStatus
 
       {data && (
         <footer className={styles.footer}>
-          <span className={styles.count} aria-live="polite">
+          <span aria-live="polite">
             {hasItems && firstItem !== undefined && lastItem !== undefined
               ? `${numbers.format(firstItem)}–${numbers.format(lastItem)} de ${numbers.format(data.total)} leads`
               : '0 leads nesta página'}

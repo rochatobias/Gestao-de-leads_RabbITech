@@ -26,3 +26,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   outline-offset: 3px;
 }
 [id] { scroll-margin-top: 1rem; }
+
+.loading-spinner { animation: loading-spin 850ms linear infinite; }
+@keyframes loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .loading-spinner { animation: none; } }

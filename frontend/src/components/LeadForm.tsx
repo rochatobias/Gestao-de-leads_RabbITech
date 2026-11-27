@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { CheckCircle2, ChevronDown, CircleAlert, LoaderCircle, Plus, UserRoundPlus } from 'lucide-react'
 import { createLead, ORIGENS } from '../api/leads'
-import type { Lead, LeadInput, LeadOrigin } from '../api/leads'
+import type { LeadInput, LeadOrigin } from '../api/leads'
 import styles from './LeadForm.module.css'
 
 type Fields = Omit<LeadInput, 'origem'> & { origem: LeadOrigin | '' }
@@ -21,7 +21,7 @@ function validate(fields: Fields) {
   return errors
 }
 
-export function LeadForm({ onCreated }: { onCreated: (lead: Lead) => void }) {
+export function LeadForm({ onCreated }: { onCreated: () => void }) {
   const [fields, setFields] = useState(emptyFields)
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [pending, setPending] = useState(false)
@@ -66,7 +66,7 @@ export function LeadForm({ onCreated }: { onCreated: (lead: Lead) => void }) {
       const lead = await createLead({ ...input, origem: input.origem })
       setFields(emptyFields)
       setSuccess(`${lead.nome} foi cadastrado com sucesso.`)
-      onCreated(lead)
+      onCreated()
     } catch (reason: unknown) {
       setError(reason instanceof Error ? reason.message : 'Não foi possível cadastrar o lead.')
     } finally {
@@ -144,7 +144,7 @@ export function LeadForm({ onCreated }: { onCreated: (lead: Lead) => void }) {
         )}
         <button className={styles.submit} type="submit" disabled={pending}>
           {pending
-            ? <><LoaderCircle className={styles.spinner} size={18} aria-hidden="true" /> Cadastrando…</>
+            ? <><LoaderCircle className="loading-spinner" size={18} aria-hidden="true" /> Cadastrando…</>
             : error
               ? 'Tentar novamente'
               : <><Plus size={18} aria-hidden="true" /> Cadastrar lead</>}

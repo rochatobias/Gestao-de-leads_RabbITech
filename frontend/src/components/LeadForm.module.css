@@ -73,6 +73,3 @@
 }
 .submit:hover:not(:disabled) { background: var(--accent-hover); }
 .submit:disabled { background: #6152af; }
-.spinner { animation: rotate 850ms linear infinite; }
-@keyframes rotate { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
