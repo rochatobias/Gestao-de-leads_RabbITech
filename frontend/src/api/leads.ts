@@ -26,8 +26,6 @@ export interface LeadPage {
   totalPages: number
 }
 
-type ApiResponse<T> = { data: T } | { error: { code: string; message: string } }
-
 const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:3001'
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
@@ -39,9 +37,18 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
     throw new Error('Não foi possível conectar à API. Confira se ela está rodando e tente novamente.')
   }
 
-  const payload: ApiResponse<T> | null = await response.json().catch(() => null)
-  if (payload && 'error' in payload) throw new Error(payload.error.message)
-  if (response.ok && payload && 'data' in payload) return payload.data
+  const payload: unknown = await response.json().catch(() => null)
+  if (typeof payload === 'object' && payload !== null) {
+    if ('error' in payload) {
+      const { error } = payload
+      if (typeof error === 'object' && error !== null && 'message' in error &&
+          typeof error.message === 'string' && error.message.trim()) {
+        throw new Error(error.message)
+      }
+    } else if (response.ok && 'data' in payload && typeof payload.data === 'object' && payload.data !== null) {
+      return payload.data as T
+    }
+  }
   throw new Error('A API retornou uma resposta inesperada. Tente novamente.')
 }
 
