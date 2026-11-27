@@ -23,13 +23,13 @@
 .field input, .field select {
   width: 100%;
   min-height: 2.7rem;
-  border: 1px solid #d2d7e4;
+  border: 1px solid var(--control-border);
   border-radius: .55rem;
   padding: .55rem .7rem;
   background: var(--surface);
   color: inherit;
 }
-.field input::placeholder, .field select:invalid { color: #657089; opacity: 1; }
+.field input::placeholder, .field select:invalid { color: var(--placeholder); opacity: 1; }
 .field input[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: var(--danger); }
 .fieldError { color: var(--danger); font-size: .875rem; }
 .select { position: relative; }
@@ -68,8 +68,8 @@
   border: 0;
   border-radius: .55rem;
   color: #fff;
-  background: var(--accent);
+  background: var(--primary);
   font-weight: 650;
 }
-.submit:hover:not(:disabled) { background: var(--accent-hover); }
-.submit:disabled { background: #6152af; }
+.submit:hover:not(:disabled) { background: var(--primary-hover); }
+.submit:disabled { background: var(--primary-disabled); }

@@ -1,19 +1,80 @@
 :root {
   font-family: Inter, "Segoe UI", system-ui, sans-serif;
-  color: #20223b;
-  background: #f7f8fc;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  --text: #20223b;
+  --background: #f7f8fc;
   --surface: #fff;
   --line: #e1e4ed;
   --muted: #58617a;
   --accent: #5037c9;
-  --accent-hover: #4029af;
   --accent-soft: #efedff;
+  --accent-border: #c5bbee;
+  --primary: #5037c9;
+  --primary-hover: #4029af;
+  --primary-disabled: #6152af;
+  --control-border: #d2d7e4;
+  --placeholder: #657089;
+  --disabled-text: #71798e;
+  --surface-subtle: #f5f6f9;
+  --table-header: #f4f5fa;
+  --table-heading: #505a73;
+  --table-text: #495471;
+  --row-line: #eceef4;
+  --row-hover: #fafaff;
+  --skeleton: #eeeff5;
   --danger: #942c40;
   --danger-bg: #fff3f5;
+  --danger-border: #e6b8c2;
+  --danger-hover: #fce6eb;
   --success: #166446;
   --success-bg: #edf9f3;
+  --status-new: #4831a2;
+  --status-new-bg: #eeebff;
+  --status-contact: #844c10;
+  --status-contact-bg: #fff2dc;
+  --status-converted: #1d6047;
+  --status-converted-bg: #e7f6ee;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --text: #eef0fb;
+  --background: #10121c;
+  --surface: #191d2a;
+  --line: #353b51;
+  --muted: #b0b8cf;
+  --accent: #c0b4ff;
+  --accent-soft: #2e2652;
+  --accent-border: #7765b5;
+  --primary: #6b4fd6;
+  --primary-hover: #765bdf;
+  --primary-disabled: #534483;
+  --control-border: #646d87;
+  --placeholder: #a3adc5;
+  --disabled-text: #9da7be;
+  --surface-subtle: #222737;
+  --table-header: #222739;
+  --table-heading: #c3cbe1;
+  --table-text: #c6cde1;
+  --row-line: #30364a;
+  --row-hover: #22283a;
+  --skeleton: #343a52;
+  --danger: #ffb0bf;
+  --danger-bg: #3a202e;
+  --danger-border: #885166;
+  --danger-hover: #502c3e;
+  --success: #a0e4c5;
+  --success-bg: #20372f;
+  --status-new: #d2c6ff;
+  --status-new-bg: #342a56;
+  --status-contact: #f6d29c;
+  --status-contact-bg: #43321e;
+  --status-converted: #a3e5c6;
+  --status-converted-bg: #20392f;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

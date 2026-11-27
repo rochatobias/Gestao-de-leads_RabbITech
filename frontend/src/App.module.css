@@ -21,7 +21,7 @@
   width: 2.2rem;
   height: 2.2rem;
   border-radius: .65rem;
-  background: var(--accent);
+  background: var(--primary);
   color: white;
 }
 
@@ -33,6 +33,22 @@
   color: var(--muted);
   font-size: .875rem;
 }
+
+.themeToggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.themeToggle:hover { background: var(--accent-soft); }
 
 .main { padding-block: 2.25rem 3rem; }
 .intro { margin-block-end: 1.65rem; }
@@ -66,4 +82,8 @@
   .headerInner, .main { width: calc(100% - 2rem); }
   .workspace { grid-template-columns: minmax(0, 1fr); }
   .main { padding-block-start: 1.6rem; }
+}
+
+@media (max-width: 26rem) {
+  .area { padding-inline-start: .65rem; margin-inline-start: 0; }
 }
