@@ -53,6 +53,17 @@ node src/server.js
 3. Tente cadastrar com campos vazios, e-mail inválido e um e-mail já listado. Em seguida, cadastre um lead com e-mail novo e confira a confirmação e a primeira linha de **Todos**.
 4. Com a API no modo de falha, teste a nova tentativa da lista e o cadastro. Os campos preenchidos devem permanecer disponíveis para reenvio. Repita os fluxos também com a API no modo padrão.
 
+### Resultados do Playwright
+
+O Playwright foi executado em um ambiente de QA separado, sem adicionar dependências ao projeto. Os cenários com a API fornecida passaram para paginação, filtro, cadastro, bloqueio de envio duplo, e-mail duplicado e recuperação de falhas HTTP 500 e de conexão. A tipagem e o build também passaram.
+
+A rodada de acessibilidade durou 5 min e 3 s, com 37 rodadas em cada navegador, Chrome e Edge. Foram verificados a navegação por teclado, o layout móvel e os títulos, campos, cabeçalhos da tabela e avisos expostos na árvore de acessibilidade. A fala de leitores de tela dedicados ficou fora desta rodada.
+
+A revisão identificou dois pontos de foco em ambos os navegadores.
+
+- Ao acionar **Próxima** com Enter, o botão perde o foco durante o carregamento. Após a resposta, o foco permanece no corpo da página.
+- Ao enviar o formulário vazio, o primeiro campo inválido recebe foco antes de a descrição do erro ser associada a ele. Isso pode afetar o anúncio inicial da mensagem por um leitor de tela.
+
 ## Uso de IA
 
 O ChatGPT (Codex) foi usado para ler o enunciado e o contrato da API, comparar abordagens, implementar o frontend, preparar a documentação e verificar os fluxos. Uma alternativa considerada foi adicionar TanStack Query. A escolha foi seguir com `fetch` e um hook de listagem, pois duas operações HTTP são suficientes e o cancelamento e a nova tentativa podem ser explicados diretamente no código.
