@@ -123,7 +123,7 @@ A revisão identificou dois pontos de foco em ambos os navegadores.
 
 ## Uso de IA
 
-- **GPT Sol High** para o planejamento, incluindo a leitura do enunciado e do contrato da API e a comparação de abordagens.
-- **GPT Sol Medium** para a implementação do código.
+- **GPT 6.2 Sol High** para o planejamento, incluindo a leitura do enunciado e do contrato da API e a comparação de abordagens.
+- **GPT 6.2 Sol Medium** para a implementação do código.
 
 O Codex também apoiou a documentação e a verificação dos fluxos. Uma alternativa considerada foi adicionar TanStack Query. A escolha foi seguir com `fetch` e um hook de listagem, pois duas operações HTTP são suficientes e o cancelamento e a nova tentativa podem ser explicados diretamente no código.
