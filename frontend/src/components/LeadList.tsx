@@ -68,29 +68,29 @@ export function LeadList({ data, status, loading, requestedPage, error, onStatus
 
       <div aria-busy={loading}>
         {data && hasItems ? (
-          <table className={styles.table} aria-labelledby="lista-leads">
-            <thead>
-              <tr>
-                <th scope="col">Contato</th>
-                <th scope="col">Telefone</th>
-                <th scope="col">Origem</th>
-                <th scope="col">Status</th>
-                <th scope="col">Cadastro</th>
+          <table className={styles.table} aria-labelledby="lista-leads" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Contato</th>
+                <th scope="col" role="columnheader">Telefone</th>
+                <th scope="col" role="columnheader">Origem</th>
+                <th scope="col" role="columnheader">Status</th>
+                <th scope="col" role="columnheader">Cadastro</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {data.items.map((lead) => (
-                <tr key={lead.id}>
-                  <th scope="row" data-label="Contato">
+                <tr key={lead.id} role="row">
+                  <th scope="row" role="rowheader">
                     <span className={styles.name}>{lead.nome}</span>
                     <span className={styles.email}>{lead.email}</span>
                   </th>
-                  <td data-label="Telefone">{lead.telefone}</td>
-                  <td data-label="Origem">{lead.origem}</td>
-                  <td data-label="Status">
+                  <td role="cell" data-label="Telefone">{lead.telefone}</td>
+                  <td role="cell" data-label="Origem">{lead.origem}</td>
+                  <td role="cell" data-label="Status">
                     <span className={`${styles.badge} ${statusColors[lead.status]}`}>{lead.status}</span>
                   </td>
-                  <td data-label="Cadastro"><time dateTime={lead.criadoEm}>{dateFormat.format(new Date(lead.criadoEm))}</time></td>
+                  <td role="cell" data-label="Cadastro"><time dateTime={lead.criadoEm}>{dateFormat.format(new Date(lead.criadoEm))}</time></td>
                 </tr>
               ))}
             </tbody>
