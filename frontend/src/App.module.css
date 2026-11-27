@@ -1,0 +1,69 @@
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.headerInner, .main {
+  width: min(100% - 4rem, 78rem);
+  margin-inline: auto;
+}
+
+.headerInner {
+  min-height: 4.25rem;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+
+.brandMark {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: .65rem;
+  background: var(--accent);
+  color: white;
+}
+
+.brand { font-size: 1.075rem; font-weight: 750; letter-spacing: -.03em; }
+.area {
+  margin-inline-start: .45rem;
+  padding-inline-start: .95rem;
+  border-inline-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.main { padding-block: 2.25rem 3rem; }
+.intro { margin-block-end: 1.65rem; }
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.intro p { margin: .6rem 0 0; color: var(--muted); }
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(17.5rem, 20rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1.35rem;
+}
+
+.skip {
+  position: fixed;
+  z-index: 2;
+  inset: .5rem auto auto .5rem;
+  transform: translateY(-150%);
+  background: var(--surface);
+  padding: .75rem 1rem;
+  border-radius: .5rem;
+  color: var(--accent);
+}
+.skip:focus { transform: none; }
+
+@media (max-width: 57rem) {
+  .headerInner, .main { width: calc(100% - 2rem); }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .main { padding-block-start: 1.6rem; }
+}

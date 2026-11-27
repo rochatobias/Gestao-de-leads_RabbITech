@@ -1,0 +1,78 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.35rem;
+  min-width: 0;
+}
+
+.heading { display: flex; align-items: center; gap: .75rem; margin-block-end: 1.35rem; }
+.heading h2 { margin: 0; font-size: 1.18rem; letter-spacing: -.025em; }
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-radius: .7rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.fields { display: grid; gap: 1rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+.field { display: grid; gap: .38rem; }
+.field label { font-size: .9rem; font-weight: 650; }
+.field input, .field select {
+  width: 100%;
+  min-height: 2.7rem;
+  border: 1px solid #d2d7e4;
+  border-radius: .55rem;
+  padding: .55rem .7rem;
+  background: var(--surface);
+  color: inherit;
+}
+.field input::placeholder, .field select:invalid { color: #657089; opacity: 1; }
+.field input[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: var(--danger); }
+.fieldError { color: var(--danger); font-size: .875rem; }
+.select { position: relative; }
+.select select { appearance: none; padding-inline-end: 2.1rem; }
+.select svg {
+  position: absolute;
+  right: .72rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--muted);
+}
+.error, .success {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  margin-block-start: 1rem;
+  padding: .68rem .75rem;
+  border-radius: .55rem;
+  font-size: .875rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.error { background: var(--danger-bg); color: var(--danger); }
+.success { background: var(--success-bg); color: var(--success); }
+.error svg, .success svg { flex: none; }
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.85rem;
+  width: 100%;
+  padding: .55rem .8rem;
+  margin-top: 1.2rem;
+  border: 0;
+  border-radius: .55rem;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 650;
+}
+.submit:hover:not(:disabled) { background: var(--accent-hover); }
+.submit:disabled { background: #6152af; }
+.spinner { animation: rotate 850ms linear infinite; }
+@keyframes rotate { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
