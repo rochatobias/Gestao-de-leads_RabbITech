@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.local
+.DS_Store
+/desafio.zip
+/Teste_Semana2_web.pdf
