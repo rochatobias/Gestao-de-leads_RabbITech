@@ -2,26 +2,75 @@
 
 Teste técnico da Semana 2. A tela permite cadastrar contatos comerciais, consultar os leads existentes e filtrar a lista por status.
 
+## Tema escuro
+
+Por padrão, a tela segue o tema do sistema. Use o botão de lua ou sol no canto superior direito para alternar entre claro e escuro. O navegador guarda sua escolha.
+
 ## Executar localmente
 
-Use Node.js 20.19+ na linha 20 ou 22.12+ nas linhas mais recentes. O ambiente de desenvolvimento foi preparado com Node 24 e pnpm.
+Use **Node.js LTS 22.13 ou superior** com o **pnpm 11.25.0**, fixado pelo projeto. A API fornecida roda separadamente e usa apenas o Node.js.
 
-Em um terminal, na raiz do repositório, inicie a API fornecida:
+### Windows (PowerShell)
+
+Se precisar instalar o Node.js, use o WinGet. Depois, abra uma nova janela do PowerShell. Se estiver usando o terminal integrado, reinicie o VS Code para que ele carregue o `PATH` atualizado.
+
+```powershell
+winget install --id OpenJS.NodeJS.LTS --exact
+```
+
+Verifique o Node.js e instale o pnpm, se necessário.
+
+```powershell
+node --version
+npm.cmd install --global pnpm@11.25.0
+pnpm.cmd --version
+```
+
+Em um terminal, a partir da raiz do repositório, inicie a API.
 
 ```powershell
 cd desafio/rabbitech-api
 node src/server.js
 ```
 
-Em outro terminal, a partir da raiz:
+Em outro terminal, também a partir da raiz, inicie o frontend.
 
 ```powershell
+cd frontend
+pnpm.cmd install --frozen-lockfile
+pnpm.cmd dev
+```
+
+- Se o PowerShell bloquear `pnpm.ps1` com `PSSecurityException`, use `pnpm.cmd`. Isso dispensa alterar a política de execução.
+- Se `pnpm.cmd` ainda aparecer como comando desconhecido após a instalação, reabra o terminal para carregar o `PATH`.
+- Se a instalação falhar com `ENOENT` ao criar arquivos temporários no OneDrive, clone ou copie o repositório para uma pasta local fora da sincronização e repita os passos ali.
+
+### Linux (Bash)
+
+Se precisar instalar o Node.js, siga as instruções do [site oficial para Linux](https://nodejs.org/en/download). Com Node.js e npm disponíveis, instale a versão do pnpm usada pelo projeto. Se o npm negar permissão global, use uma instalação de Node.js no seu usuário.
+
+```bash
+node --version
+npm install --global pnpm@11.25.0
+pnpm --version
+```
+
+Em um terminal, a partir da raiz do repositório, inicie a API.
+
+```bash
+cd desafio/rabbitech-api
+node src/server.js
+```
+
+Em outro terminal, também a partir da raiz, inicie o frontend.
+
+```bash
 cd frontend
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Abra o endereço que o Vite imprimir (normalmente `http://localhost:5173`). Com npm, os comandos equivalentes são `npm install` e `npm run dev`.
+Deixe os dois terminais abertos e acesse o endereço que o Vite imprimir, normalmente `http://localhost:5173`.
 
 O frontend acessa `http://localhost:3001` por padrão. Para usar outra porta ou outro host, defina `VITE_API_URL` no ambiente do frontend e reinicie o Vite. A rota `http://localhost:3001/health` ajuda a confirmar que a API está respondendo.
 
@@ -34,18 +83,26 @@ O frontend acessa `http://localhost:3001` por padrão. Para usar outra porta ou 
 
 ## Verificar a entrega
 
-Na pasta `frontend`:
+Execute na pasta `frontend`.
 
-```powershell
-pnpm typecheck
-pnpm build
-```
+| Sistema | Verificar tipos | Gerar build |
+| --- | --- | --- |
+| Windows (PowerShell) | `pnpm.cmd typecheck` | `pnpm.cmd build` |
+| Linux (Bash) | `pnpm typecheck` | `pnpm build` |
 
-Para forçar falhas HTTP 500, desligue a API e suba com a variável abaixo no terminal do backend. Use `0` para desativar as falhas e remova a variável com `Remove-Item Env:FAIL_RATE` para voltar à configuração padrão, que falha em aproximadamente 10% das chamadas de leads.
+Para forçar HTTP 500, reinicie a API com `FAIL_RATE=1`. Use `0` para desativar as falhas. O modo padrão simula falhas em cerca de 10% das chamadas de leads.
+
+No Windows, defina a variável no terminal da API. Para voltar ao modo padrão, pare o servidor, execute `Remove-Item Env:FAIL_RATE` e suba a API de novo.
 
 ```powershell
 $env:FAIL_RATE = '1'
 node src/server.js
+```
+
+No Linux, defina a variável só para o comando. Reinicie com `node src/server.js` para voltar ao modo padrão.
+
+```bash
+FAIL_RATE=1 node src/server.js
 ```
 
 1. Com a base inicial, navegue até a página 5 e confira os dois últimos leads. Troque o filtro na página 2 e confira o retorno à página 1.
@@ -66,4 +123,7 @@ A revisão identificou dois pontos de foco em ambos os navegadores.
 
 ## Uso de IA
 
-O ChatGPT (Codex) foi usado para ler o enunciado e o contrato da API, comparar abordagens, implementar o frontend, preparar a documentação e verificar os fluxos. Uma alternativa considerada foi adicionar TanStack Query. A escolha foi seguir com `fetch` e um hook de listagem, pois duas operações HTTP são suficientes e o cancelamento e a nova tentativa podem ser explicados diretamente no código.
+- **GPT Sol High** para o planejamento, incluindo a leitura do enunciado e do contrato da API e a comparação de abordagens.
+- **GPT Sol Medium** para a implementação do código.
+
+O Codex também apoiou a documentação e a verificação dos fluxos. Uma alternativa considerada foi adicionar TanStack Query. A escolha foi seguir com `fetch` e um hook de listagem, pois duas operações HTTP são suficientes e o cancelamento e a nova tentativa podem ser explicados diretamente no código.
